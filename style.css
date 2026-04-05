@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LankaDrive Auto Sales</title>
+    <style>
+        /* Base styles provided by user */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background: #000;
+            color: white;
+            padding: 2rem 15px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #ff3e3e;
+        }
+
+        footer {
+            background: #222;
+            color: #aaa;
+            text-align: center;
+            padding: 30px 10px;
+            margin-top: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Enhanced Vehicle Grid */
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .vehicle {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vehicle:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .vehicle-img {
+            width: 100%;
+            height: 200px;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #888;
+        }
+
+        .vehicle-content {
+            padding: 20px;
+        }
+
+        .vehicle h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .price {
+            font-size: 1.25rem;
+            color: #e63946;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .specs {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #000;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            text-align: center;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #333;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1000') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 2rem; }
+            nav a { display: block; margin: 10px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>LANKADRIVE AUTO SALES</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#vehicles">Vehicles</a>
+            <a href="#Services">Services</a>
+	    <a href="#Reviews">Reviews</a>
+	    <a href="#Contanct">Contact Us</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Find Your Dream Ride</h2>
+        <p>Premium selection of luxury and performance vehicles</p>
+    </section>
+
+    <div class="container" id="inventory">
+        <h2 style="text-align: center; margin-bottom: 40px;">Current Inventory</h2>
+        
+        <div class="vehicle-grid">
+            <!-- Vehicle 1 -->
+            <div class="vehicle">
+                <div class="vehicle-img">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=500" alt="Porsche 911" style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="vehicle-content">
+                    <h3>2023 Nissan Intelligence</h3>
+                    <span class="price">Rs.2,500,000</span>
+                    <p class="specs">3.0L H6 Twin-Turbo • 8-Speed PDK • 1,200 miles</p>
+                    <a href="#" class="btn" onclick="showMessage('Requesting info for Porsche 911...')">View Details</a>
+                </div>
+            </div>
+
+            <!-- Vehicle 2 -->
+            <div class="vehicle">
+                <div class="vehicle-img">
+                    <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&q=80&w=500" alt="BMW M4" style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="vehicle-content">
+                    <h3>2022 Toyota</h3>
+                    <span class="price">Rs.11,850,000</span>
+                    <p class="specs">3.0L I6 Twin-Turbo • AWD • 5,400 miles</p>
+                    <a href="#" class="btn" onclick="showMessage('Requesting info for BMW M4...')">View Details</a>
+                </div>
+            </div>
+
+            <!-- Vehicle 3 -->
+            <div class="vehicle">
+                <div class="vehicle-img">
+                    <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&q=80&w=500" alt="Tesla Model S" style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="vehicle-content">
+                    <h3>2024 Tesla Model S Plaid</h3>
+                    <span class="price">$89,990</span>
+                    <p class="specs">Tri-Motor Electric • 1,020 HP • 500 miles</p>
+                    <a href="#" class="btn" onclick="showMessage('Requesting info for Tesla Model S...')">View Details</a>
+                </div>
+            </div>
+
+            <!-- Vehicle 4 -->
+            <div class="vehicle">
+                <div class="vehicle-img">
+                    <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&q=80&w=500" alt="Audi RS7" style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="vehicle-content">
+                    <h3>2021 Audi RS7 Sportback</h3>
+                    <span class="price">$95,500</span>
+                    <p class="specs">4.0L V8 Twin-Turbo • Quattro • 12,300 miles</p>
+                    <a href="#" class="btn" onclick="showMessage('Requesting info for Audi RS7...')">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="status-box" style="display:none; position:fixed; bottom:20px; right:20px; background:#333; color:white; padding:15px 25px; border-radius:8px; z-index:1000; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+    </div>
+
+    <footer>
+        <p>LankaDrive Auto Sales.</p>
+        <p>Colombo , SriLanka</p>
+    </footer>
+
+    <script>
+        function showMessage(msg) {
+            const box = document.getElementById('status-box');
+            box.textContent = msg;
+            box.style.display = 'block';
+            setTimeout(() => {
+                box.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
